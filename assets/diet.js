@@ -95,6 +95,7 @@ function render(ns){
  var av=p.nut?p.nut.reduce((a,d)=>({k:a.k+d.day.k/7,p:a.p+d.day.p/7}),{k:0,p:0}):null;
  var WA=window.DIET_ADV?window.DIET_ADV.advice(f.lang):{pa:'Plan average',ws:'',wa:'',wp:''};
  if(av)$('dp-final').innerHTML+='<br><b>'+WA.pa+':</b> '+R(av.k)+' kcal &nbsp;|&nbsp; '+X(R(av.p)+' g protein')+(Math.abs(av.k-c.kcal)>c.kcal*.1?'<span class="dp-warn">'+(av.k<c.kcal?WA.ws:WA.wa)+'</span>':'')+(av.p<c.pG*.85?'<span class="dp-warn">'+WA.wp+'</span>':'');
+ if(window.DIET_ADV&&window.DIET_ADV.method){if(!$('dp-meth'))$('dp-final').insertAdjacentHTML('afterend','<p class="dp-meth" id="dp-meth"></p>');$('dp-meth').textContent=window.DIET_ADV.method(f.lang)}
  if(p.nut&&window.DIET_ADV){var used=[];p.nut.forEach(function(d){d.meals.forEach(function(m){m.used.forEach(function(k){if(used.indexOf(k)<0)used.push(k)})})});
   var SZ=window.DIET_ADV.sizes(used,f.lang);
   $('dp-sizes').innerHTML='<h3>'+SZ.title+'</h3><p class="dp-sz-n">'+SZ.note+'</p><dl>'+SZ.rows.map(function(e){return '<div><dt>'+X(e[1])+'</dt><dd>'+e[2]+'</dd></div>'}).join('')+'</dl>'}

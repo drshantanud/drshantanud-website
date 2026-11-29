@@ -576,3 +576,4 @@ html.nav-open,html.nav-open body{overflow:hidden}
 .dp-ftin{display:flex;align-items:center;gap:.4rem}.dp-ftin input{flex:1 1 0;min-width:0}.dp-ftin span{color:var(--muted);font-size:.9rem}
 .dp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dp-hf [hidden],.dp-ftin[hidden]{display:none!important}
+.dp-meth{margin:.4rem 0 1rem;font-size:.85rem;color:var(--muted);line-height:1.45}@media print{.dp-meth{font-size:8px;margin:2px 0}}
