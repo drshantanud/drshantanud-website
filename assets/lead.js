@@ -18,7 +18,6 @@ $('dg-form').addEventListener('submit',function(e){e.preventDefault();
  if(n.length<2)return er.textContent='Please enter your name.';
  if(m&&!/^[6-9]\d{9}$/.test(m))return er.textContent='Please enter a valid 10-digit mobile number, or leave it blank.';
  if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return er.textContent='Please check your email address.';
- if(!$('dg-ok').checked)return er.textContent='Please tick the consent box to continue.';
  er.textContent='';var rec={name:n,mobile:m,email:em,event:'plan_created',consent:true};put({n:n,m:m,e:em});send(rec);
  g.hidden=true;var d=window.__dgDone;window.__dgDone=null;if(d)d()});
 $('dg-skip').addEventListener('click',function(){g.hidden=true});
