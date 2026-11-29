@@ -566,3 +566,13 @@ html.nav-open,html.nav-open body{overflow:hidden}
 /* Diet planner: recipe links */
 .dp-rl{color:var(--teal2);text-decoration:underline;text-decoration-color:rgba(14,107,120,.35);text-underline-offset:2px}.dp-rl:hover{text-decoration-color:currentColor}
 @media print{.dp-rl{color:inherit!important;text-decoration:none!important}}
+
+/* Diet planner: height unit toggle */
+.dp-hl{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.dp-hu{display:inline-flex;border:1px solid var(--line);border-radius:.45rem;overflow:hidden}
+.dp-hu button{border:0;background:#fff;color:var(--ink);font:600 .8rem/1 inherit;font-family:inherit;padding:.45rem .7rem;min-height:2rem;cursor:pointer}
+.dp-hu button[aria-pressed="true"]{background:var(--teal2,#185064);color:#fff}
+.dp-hu button:focus-visible{outline:2px solid var(--teal2);outline-offset:-2px}
+.dp-ftin{display:flex;align-items:center;gap:.4rem}.dp-ftin input{flex:1 1 0;min-width:0}.dp-ftin span{color:var(--muted);font-size:.9rem}
+.dp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dp-hf [hidden],.dp-ftin[hidden]{display:none!important}
