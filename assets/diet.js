@@ -65,7 +65,10 @@ function plan(p){var b=build(p);if(!window.DIET_NUT)return b;var adj=b.base.map(
   else{if(a.gL<5&&a.gL<=a.gD+1)a.gL++;else if(a.gD<4)a.gD++;else if(a.bt!=null&&a.bt<4)a.bt++;else if(a.pg<a.pmax)a.pg+=20;else if(a.x<2)a.x++;else break}}}
  p.adj=adj;b=build(p);b.nut=b.rows.map(function(r){return {meals:r.map(function(m){return window.DIET_NUT.meal(m)}),day:dayN(r)}});return b}
 function calc(f){
- const bmr=10*f.w+6.25*f.h-5*f.a+(f.sex==='male'?5:-161),tdee=bmr*f.act;
+ // ICMR-NIN 2020 method: BMR from the FAO/WHO/UNU 2004 (Schofield) equations by age band, reduced by 10% for men and 9% for women
+ // for Indians; total energy = BMR x PAL (ICMR PALs: sedentary 1.4, moderate 1.8, heavy 2.3; 1.6 used for lightly active).
+ const E=f.sex==='male'?(f.a<30?[15.057,692.2]:f.a<60?[11.472,873.1]:[11.711,587.7]):(f.a<30?[14.818,486.6]:f.a<60?[8.126,845.6]:[9.082,658.5]),
+  bmr=(E[0]*f.w+E[1])*(f.sex==='male'?.90:.91),tdee=bmr*f.act;
  let kcal=f.goal==='loss'?tdee-500:f.goal==='gain'?tdee+400:tdee;kcal=Math.round(Math.max(f.sex==='male'?1500:1200,kcal)/10)*10;
  const pk=f.pk||(f.dia==='yes'?1.5:{loss:1.5,maintain:1.2,gain:1.5}[f.goal]),pG=Math.round(f.w*pk),cPct=f.dia==='yes'?.40:f.dia==='pre'?.45:.50;
  let cG=Math.round(kcal*cPct/4),fG=Math.round((kcal-pG*4-cG*4)/9),adj=false;
@@ -109,6 +112,6 @@ window.DIET_PLAN=function(f){var c=calc(f);return {c:c,p:plan({food:f.food,regio
 $('dp-generate').addEventListener('click',()=>{if(window.DietGate)window.DietGate(()=>render());else render()});
 $('dp-lang').addEventListener('change',()=>{loadFont($('dp-lang').value);if($('dp-result').style.display==='block')render(true)});
 ['dp-diabetes','dp-food','dp-region','dp-goal','dp-activity','dp-sex'].forEach(id=>$(id).addEventListener('change',()=>{if($('dp-result').style.display==='block')render(true)}));
-$('dp-reset').addEventListener('click',()=>{$('dp-age').value=40;$('dp-sex').value='male';$('dp-height').value=170;$('dp-weight').value=70;$('dp-activity').value='1.55';$('dp-goal').value='maintain';$('dp-food').value='veg';$('dp-region').value='mixed';$('dp-diabetes').value='no';$('dp-protein').value='0';$('dp-lang').value='en';$('dp-err').textContent='';$('dp-result').style.display='none'});
+$('dp-reset').addEventListener('click',()=>{$('dp-age').value=40;$('dp-sex').value='male';$('dp-height').value=170;$('dp-weight').value=70;$('dp-activity').value='1.6';$('dp-goal').value='maintain';$('dp-food').value='veg';$('dp-region').value='mixed';$('dp-diabetes').value='no';$('dp-protein').value='0';$('dp-lang').value='en';$('dp-err').textContent='';$('dp-result').style.display='none'});
 $('dp-print').addEventListener('click',()=>{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>window.print())});
 })();
