@@ -586,3 +586,4 @@ html.nav-open,html.nav-open body{overflow:hidden}
 .dp-dl input{width:1.15rem;height:1.15rem;accent-color:var(--teal2,#185064);flex:none}
 .dp-dl label:has(input:checked){border-color:var(--teal2,#185064);background:#eef6f7}
 @media print{.dp-drinks{display:none}}
+.dp-dl label[hidden]{display:none!important}
