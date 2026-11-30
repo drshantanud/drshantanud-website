@@ -52,7 +52,12 @@ function build(p){
   var B=bfName(bn,tier,A.bt)+' + '+bfSide(bn,p.food,i);
   var L=[gr(gL,i,0),R0.dal[i],v,'salad',P[0]].filter(Boolean).join(' + ');
   var D=['vegetable soup',P[1],v2,gr(gD,i+2,1)].filter(Boolean).join(' + ');
-  var M=mm[i],E=es[i],DK=p.drinks||[];if(DK.length){B+=' + '+DK[i%DK.length];E+=' + '+DK[(i+1)%DK.length]}if(A.x>=1)M+=' + '+(dia||pre?'roasted chana':'banana milkshake');if(A.x>=2)E+=' + '+(dia||pre?'roasted chana':'2 peanut chikki');
+  // Tea/coffee go with breakfast and the evening snack. Curd, Greek yogurt and buttermilk are not taken with tea or coffee,
+  // so in those two meals they are swapped: breakfast gets sprouts (veg) or eggs, the evening snack drops the dairy item.
+  var M=mm[i],E=es[i],DK=p.drinks||[],DY=/^(\d+\s*g\s+)?(curd|greek yogurt|buttermilk)$/i;
+  if(DK.length){var keep=function(x){return x.split(' + ').filter(function(t){return !DY.test(t.trim())})};
+   var bk=keep(B);if(bk.length<B.split(' + ').length)bk.push(p.food==='veg'?'sprouts salad':'2 boiled eggs');B=bk.join(' + ')+' + '+DK[i%DK.length];
+   var ep=keep(E);if(!ep.length)ep=['roasted chana'];E=ep.join(' + ')+' + '+DK[(i+1)%DK.length]}if(A.x>=1)M+=' + '+(dia||pre?'roasted chana':'banana milkshake');if(A.x>=2)E+=' + '+(dia||pre?'roasted chana':'2 peanut chikki');
   rows.push([B,M,L,E,D])}
  return {rows:rows,cm:cm,base:base}}
 // Match each day to the energy target using INDB-based portion values (diet-nut.js): change roti/bhakri counts, breakfast pieces and paneer/tofu/chicken grams.
