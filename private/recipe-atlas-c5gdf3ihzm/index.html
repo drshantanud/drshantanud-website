@@ -7,66 +7,66 @@
 <meta name="referrer" content="no-referrer">
 <title>Indian Recipe Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, practical kitchen reference; precise about numbers
    IDEA: a masala dabba index card — each recipe a card, nutrition a printed label
-   PICTURE: the live, searchable recipe list itself, under a turmeric band
-   COLOUR and TYPE: turmeric field, deep clove ink, kumkum red accent; Rozha One + Mukta
+   PICTURE: the live, searchable recipe list itself, under a soft aqua band
+   COLOUR and TYPE: drshantanudeshpande.com palette — teal, teal-ink, burgundy accent; Newsreader + DM Sans
    LAYOUT: band with title + search, filter row, card list; recipe opens as a sheet */
-:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#15110c);--ink:light-dark(#21170b,#f4ead9);--mut:light-dark(#6b5a44,#bba98f);
---card:light-dark(#ffffff,#1f1911);--line:light-dark(#eadfcb,#3a2f22);--tur:light-dark(#f1b40f,#c58f00);--turInk:#21170b;--red:light-dark(#b3122a,#ff6b7d);--veg:#1f8a3b;--non:#9b2a12}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081f28);--ink:light-dark(#123234,#e4f2f4);--mut:light-dark(#5d6b6c,#a9bfc2);
+--card:light-dark(#ffffff,#0d3644);--line:light-dark(#d9e8e7,#185064);--tur:light-dark(#087f83,#3fb7bb);--soft:light-dark(#f2fafa,#0b2c37);--turInk:light-dark(#123234,#e4f2f4);--red:light-dark(#8a1f3d,#e5819b);--teal:light-dark(#087f83,#3fb7bb);--veg:#1f8a3b;--non:#9b2a12}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
-header.band{background:var(--tur);color:var(--turInk);padding-bottom:20px}
-h1{font:400 clamp(32px,6vw,52px)/1.05 "Rozha One",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+header.band{background:var(--soft);color:var(--turInk);padding-bottom:20px;border-bottom:1px solid var(--line)}
+h1{font:400 clamp(34px,6vw,54px)/1.05 Newsreader,Georgia,"Times New Roman",serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
 .sub{margin:0 0 16px;max-width:70ch}
 .sub b{font-weight:700}
 .q{display:flex;gap:8px}
 input,select,button{font:inherit;font-size:16px;color:inherit}
-#q{flex:1;padding:12px 14px;border-radius:10px;border:2px solid #21170b;background:#fffdf8;color:#21170b;min-height:48px}
-#q:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#q{flex:1;padding:12px 14px;border-radius:4px;border:1.5px solid var(--teal);background:var(--bg);color:var(--ink);min-height:48px}
+#q:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
 select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);max-width:220px}
 .chk{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--red)}
+.chk input{width:18px;height:18px;accent-color:var(--teal)}
 .count{padding:12px max(5vw,16px) 0;color:var(--mut);font-size:15px}
 main{max-width:1240px;margin:0 auto}
 #list{list-style:none;margin:0;padding:8px max(5vw,16px) 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;min-height:44px}
-.card:hover{border-color:var(--tur)}
+.card:hover{border-color:var(--teal)}
 .card h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
 .meta{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .dot{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;border-radius:2px;position:relative;vertical-align:-1px;margin-right:4px}
 .dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
 .v{color:var(--veg)}.nv{color:var(--non)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.chip{font-size:13px;padding:1px 8px;border-radius:99px;background:light-dark(#fbefc8,#3a2e10);white-space:nowrap}
+.chip{font-size:13px;padding:1px 8px;border-radius:99px;background:light-dark(#e4f2f4,#185064);white-space:nowrap}
 .chip.none{background:transparent;border:1px dashed var(--line);color:var(--mut)}
-.more{display:block;margin:0 auto 40px;padding:12px 22px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.more{display:block;margin:0 auto 40px;padding:12px 24px;min-height:44px;border-radius:3px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-weight:600;letter-spacing:.04em}
 #sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;z-index:9;align-items:flex-end;justify-content:center}
 #sheet.on{display:flex}
 .panel{background:var(--bg);width:min(860px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px max(4vw,16px) 32px;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.4}}
 @media(prefers-reduced-motion:reduce){.panel{animation:none}}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.panel h2{font:400 clamp(26px,4.5vw,38px)/1.1 "Rozha One",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.panel h2{font:400 clamp(28px,4.5vw,40px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
 .x{border:1px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;cursor:pointer;flex:none;font-size:22px;line-height:1}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;text-decoration:none;font-weight:600}
-.yt{background:var(--red);color:#fff}
+.yt{background:var(--teal);color:#fff;border-radius:3px}.yt:hover{background:#075b5e}
 .src{border:1px solid var(--line);color:var(--ink);background:var(--card)}
-.label{border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin:16px 0}
-.label h4{margin:0;font-size:20px;font-weight:700;border-bottom:6px solid var(--ink);padding-bottom:4px}
+.label{border:1.5px solid var(--teal);border-radius:10px;padding:12px 14px;margin:16px 0}
+.label h4{margin:0;font:500 22px/1.2 Newsreader,Georgia,serif;border-bottom:4px solid var(--teal);padding-bottom:4px}
 .label .m{font-size:14px;color:var(--mut);margin:6px 0}
 pre,.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:5px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;white-space:normal}
 thead th{font-size:13px;color:var(--mut);font-weight:600}
-.bar{height:6px;background:var(--line);border-radius:3px;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--tur)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
 .note{font-size:13px;color:var(--mut)}
 .nolabel{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin:16px 0;color:var(--mut)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
