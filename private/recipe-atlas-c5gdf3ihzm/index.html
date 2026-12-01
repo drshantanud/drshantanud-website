@@ -158,14 +158,14 @@ async function open(i,push=true){const r=D.r[i];if(push)location.hash='r'+i;
   const t=r[4]+r[5];const ings=r[7].split(',').map(s=>s.trim()).filter(Boolean);
   $('#panel').innerHTML=`<div class="top"><div><h2 id="rt">${esc(r[0])}</h2><div class="meta"><span><span class="dot ${isNV(r[3])?'nv':'v'}"></span>${esc(r[3])}</span><span>${esc(r[1])}</span><span>${esc(r[2])}</span>
   ${r[4]?`<span>Prep ${r[4]} min</span>`:''}${r[5]?`<span>Cook ${r[5]} min</span>`:''}${t?`<span>Total ${t} min</span>`:''}${r[6]?`<span>Serves ${r[6]}</span>`:''}</div></div><button class="x" id="x" aria-label="Close">×</button></div>
-  <div class="links"><a class="btn yt" href="${esc(ytq(r[0]))}" target="_blank" rel="noopener">▶ Watch on YouTube</a>${r[8]?`<a class="btn src" href="${esc(r[8])}" target="_blank" rel="noopener">Original recipe</a>`:''}</div>
+  <div class="links"><a class="btn yt" href="${esc(ytq(r[0]))}" target="_blank" rel="noopener">▶ Watch on YouTube</a></div>
   ${label(r[9],r)}
   <div class="cols"><div><h5>Ingredients</h5><ul>${ings.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div><div><h5>Method</h5><div id="steps">Loading method…</div></div></div>`;
   $('#sheet').classList.add('on');document.body.style.overflow='hidden';$('#x').focus();
   const c=Math.floor(i/D.chunk);
   try{steps[c]=steps[c]||await fetch('steps-'+c+'.json').then(x=>x.json());
     const st=splitSteps(steps[c][i%D.chunk]||'');const el=$('#steps');if(el)el.innerHTML=st.length?`<ol>${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p>No method recorded.</p>'}
-  catch(e){const el=$('#steps');if(el)el.innerHTML='<p>Couldn\'t load the method. Use “Original recipe” above.</p>'}}
+  catch(e){const el=$('#steps');if(el)el.innerHTML='<p>Couldn\'t load the method. Please reload the page.</p>'}}
 function close(){$('#sheet').classList.remove('on');document.body.style.overflow='';if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='x')close()});
