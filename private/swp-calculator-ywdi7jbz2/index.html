@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>SWP Calculator</title>
+<meta name="description" content="A systematic withdrawal plan (SWP) calculator in Indian rupees. Enter a corpus of up to 100 crore, the expected annual return, a yearly withdrawal rate as a percentage with the rupee amount shown alongside, and the number of years; it shows the value left at the end, total withdrawn, a balance chart and a year-by-year table. Black and white layout with a mint result panel, like a mutual fund retirement drawdown planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact money tool — newspaper graphics desk.
+   IDEA: a fund statement — inputs on the left, the closing balance stamped large.
+   PICTURE: the live end value in a mint field + balance-over-years chart.
+   COLOUR and TYPE: black/white + mint #b8f5d0; Space Grotesk 700 figures, Inter text.
+   LAYOUT: two halves (inputs | mint result), chart and table bands below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5a5a5a,#a6a6a6);--line:light-dark(#e4e4e4,#262626);--mint:light-dark(#b8f5d0,#b8f5d0);--onm:#0b0b0b;--neg:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.inp{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+h1{font-size:clamp(32px,4vw,44px);margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:52ch}
+.f{margin-bottom:22px}
+.f label{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15px;margin-bottom:8px}
+.f label span{font-weight:500;color:var(--mut);white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center}
+.row input[type=number]{width:170px;flex:none}
+input[type=number],select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;height:44px;padding:0 12px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #2bbf72;outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--ink);height:44px}
+.amt{margin-top:6px;font-size:14px;color:var(--mut)}.amt b{color:var(--ink);font-weight:600;white-space:nowrap}
+.res{background:var(--mint);color:var(--onm);padding:clamp(24px,4vw,56px) max(4vw,16px);display:flex;flex-direction:column;gap:22px}
+.res .lbl{font-size:15px;font-weight:600}
+.big{font-size:clamp(40px,6.5vw,76px);margin:4px 0 2px;letter-spacing:-.02em}
+.full{font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;border-top:1.5px solid var(--onm);padding-top:18px}
+.kp div{font-size:14px}.kp b{display:block;font:700 22px "Space Grotesk",sans-serif;white-space:nowrap}
+.warn{background:var(--onm);color:#fff;border-radius:8px;padding:12px 14px;font-size:15px}
+.warn[hidden]{display:none}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{flex-wrap:wrap}.row input[type=number]{width:100%}}
+</style>
+<section class="top">
+  <div class="inp">
+    <h1>SWP calculator</h1>
+    <p class="sub">See how long a corpus lasts when you draw a fixed income from it every month while the rest stays invested.</p>
+
+    <div class="f">
+      <label for="cN">Current corpus <span id="cS"></span></label>
+      <div class="row"><input id="cN" type="number" min="100000" max="1000000000" step="100000" inputmode="numeric"><input id="cR" type="range" min="0" max="1000" step="1" aria-label="Corpus slider"></div>
+      <div class="amt">₹1 lakh to ₹100 crore</div>
+    </div>
+
+    <div class="f">
+      <label for="rN">Expected return <span>% per year</span></label>
+      <div class="row"><input id="rN" type="number" min="0" max="30" step="0.1"><input id="rR" type="range" min="0" max="30" step="0.1" aria-label="Return slider"></div>
+    </div>
+
+    <div class="f">
+      <label for="wN">Withdrawal rate <span>% of corpus per year</span></label>
+      <div class="row"><input id="wN" type="number" min="0" max="50" step="0.1"><input id="wR" type="range" min="0" max="30" step="0.1" aria-label="Withdrawal rate slider"></div>
+      <div class="amt" id="wA"></div>
+    </div>
+
+    <div class="f">
+      <label for="yN">Period <span>years</span></label>
+      <div class="row"><input id="yN" type="number" min="1" max="50" step="1"><input id="yR" type="range" min="1" max="50" step="1" aria-label="Years slider"></div>
+    </div>
+
+    <div class="f">
+      <label for="sN">Yearly increase in withdrawal <span>% step-up, optional</span></label>
+      <div class="row"><input id="sN" type="number" min="0" max="20" step="0.5"><input id="sR" type="range" min="0" max="15" step="0.5" aria-label="Step-up slider"></div>
+      <div class="amt">Set 0 for a flat withdrawal; 5–6 keeps pace with inflation.</div>
+    </div>
+  </div>
+
+  <div class="res" aria-live="polite">
+    <div>
+      <div class="lbl" id="eL">Value at end of period</div>
+      <div class="big" id="eV">—</div>
+      <div class="full" id="eF"></div>
+    </div>
+    <div class="warn" id="warn" hidden></div>
+    <div class="kp">
+      <div>Total withdrawn<b id="kT">—</b></div>
+      <div>First monthly withdrawal<b id="kM">—</b></div>
+      <div>Last monthly withdrawal<b id="kL">—</b></div>
+      <div>Total returns earned<b id="kG">—</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ch h2,.tb h2{font-size:32px;margin:0 0 6px}
+.ch p,.tb p{color:var(--mut);margin:0 0 18px}
+.leg{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+</style>
+<section class="band ch"><div class="wrap">
+  <h2>Corpus balance, year by year</h2>
+  <p id="chP">Year-end balance against the cumulative amount you have taken out.</p>
+  <div class="leg"><span><i style="background:var(--ink)"></i>Year-end balance</span><span><i style="background:#2bbf72"></i>Cumulative withdrawn</span></div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Chart of corpus balance and cumulative withdrawals over the years"></svg></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mut);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+tr.z td{color:var(--neg)}
+.note{font-size:13px;color:var(--mut);margin-top:18px;max-width:80ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut)}}
+</style>
+<section class="band tb"><div class="wrap">
+  <h2>Year-by-year schedule</h2>
+  <p>Withdrawals are taken at the end of each month after that month's growth.</p>
+  <table class="stack"><thead><tr><th>Year</th><th>Opening balance</th><th>Monthly withdrawal</th><th>Withdrawn this year</th><th>Returns this year</th><th>Closing balance</th></tr></thead><tbody id="tbody"></tbody></table>
+  <p class="note">Assumptions: the annual return is converted to an equivalent monthly rate, (1 + r)<sup>1/12</sup> − 1, so 12% a year compounds to exactly 12% over twelve months. The withdrawal rate is a percentage of the starting corpus, so the rupee amount stays fixed unless you add a yearly step-up. Taxes, exit loads and fund expenses are not included. Returns are not guaranteed; this is an illustration, not advice.</p>
+</div></section>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const $=id=>document.getElementById(id);
+const MIN=1e5,MAX=1e9;
+const S={c:5e7,r:10,w:6,y:25,s:0};
+try{const v=JSON.parse(localStorage.getItem('swp-v1')||'null');if(v)Object.assign(S,v)}catch(e){}
+
+const full=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const short=n=>{const a=Math.abs(n),s=n<0?'−':'';
+  if(a>=1e7)return s+'₹'+(a/1e7).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr';
+  if(a>=1e5)return s+'₹'+(a/1e5).toLocaleString('en-IN',{maximumFractionDigits:2})+' L';
+  return s+'₹'+Math.round(a).toLocaleString('en-IN')};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+// log slider for corpus
+const toR=c=>Math.round(1000*Math.log(c/MIN)/Math.log(MAX/MIN));
+const fromR=p=>{let c=MIN*Math.pow(MAX/MIN,p/1000);const m=c>=1e7?1e6:c>=1e6?1e5:1e4;return clamp(Math.round(c/m)*m,MIN,MAX)};
+
+function sim(){
+  const rm=Math.pow(1+S.r/100,1/12)-1;
+  let b=S.c,W=S.c*S.w/100/12,tot=0,gain=0,rows=[],out=null,lastW=W;
+  for(let y=1;y<=S.y;y++){
+    const open=b;let wy=0,gy=0;
+    for(let m=1;m<=12;m++){
+      if(b<=0)break;
+      const g=b*rm;b+=g;gy+=g;
+      const take=Math.min(W,b);b-=take;wy+=take;
+      if(take<W-0.5&&out===null)out={y,m};
+    }
+    tot+=wy;gain+=gy;lastW=W;
+    rows.push({y,open,W,wy,gy,close:b,cum:tot});
+    W*=1+S.s/100;
+  }
+  return {rows,end:b,tot,gain,out,first:S.c*S.w/100/12,lastW};
+}
+
+function draw(){
+  const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const rows=R.rows,narrow=W<520,pl=narrow?52:72,pr=12,pt=14,pb=30;
+  const mx=Math.max(S.c,...rows.map(r=>Math.max(r.close,r.cum)))*1.05||1;
+  const n=rows.length,x=i=>pl+(W-pl-pr)*(i/(n)),y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const pts=k=>[[x(0),y(k==='close'?S.c:0)],...rows.map((r,i)=>[x(i+1),y(r[k])])];
+  const line=p=>p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+  const bal=pts('close'),cum=pts('cum');
+  let g='';
+  const ticks=4;for(let i=0;i<=ticks;i++){const v=mx*i/ticks,yy=y(v);
+    g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mut)">${short(v).replace('₹','')}</text>`}
+  const step=Math.ceil(n/(narrow?5:10));
+  for(let i=0;i<=n;i+=step)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">${narrow?i:'Yr '+i}</text>`;
+  g+=`<path d="${line(bal)} L${x(n)} ${y(0)} L${x(0)} ${y(0)}Z" fill="var(--ink)" opacity=".07"/>`;
+  g+=`<path d="${line(cum)}" fill="none" stroke="#2bbf72" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g+=`<path d="${line(bal)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const lp=bal[bal.length-1];g+=`<circle cx="${lp[0]}" cy="${lp[1]}" r="4.5" fill="var(--ink)"/>`;
+  s.innerHTML=g;
+}
+
+let R;
+function render(){
+  R=sim();
+  $('cS').textContent=short(S.c);
+  const ann=S.c*S.w/100;
+  $('wA').innerHTML=`(<b>${full(ann/12)}</b> per month · <b>${full(ann)}</b> per year)`;
+  $('eL').textContent=`Value at end of ${S.y} year${S.y>1?'s':''}`;
+  $('eV').textContent=short(R.end);
+  $('eF').textContent=full(R.end)+(R.end>0?` · ${(R.end/S.c*100).toFixed(0)}% of starting corpus`:'');
+  $('kT').textContent=short(R.tot);$('kM').textContent=full(R.first);
+  $('kL').textContent=full(R.lastW);$('kG').textContent=short(R.gain);
+  const w=$('warn');
+  if(R.out){w.hidden=false;w.textContent=`Corpus runs out in year ${R.out.y}, month ${R.out.m}. Lower the withdrawal rate or step-up to make it last ${S.y} years.`}
+  else w.hidden=true;
+  $('tbody').innerHTML=R.rows.map(r=>`<tr class="${r.close<=0?'z':''}"><td>${r.y}</td><td>${short(r.open)}</td><td>${full(r.W)}</td><td>${short(r.wy)}</td><td>${short(r.gy)}</td><td>${short(r.close)}</td></tr>`).join('');
+  draw();
+  try{localStorage.setItem('swp-v1',JSON.stringify(S))}catch(e){}
+}
+
+function bind(k,nId,rId,lo,hi,isC){
+  const n=$(nId),r=$(rId);
+  const sync=()=>{n.value=S[k];r.value=isC?toR(S[k]):clamp(S[k],+r.min,+r.max)};
+  n.addEventListener('input',()=>{const v=parseFloat(n.value);if(isNaN(v))return;S[k]=clamp(v,lo,hi);r.value=isC?toR(S[k]):clamp(S[k],+r.min,+r.max);render()});
+  n.addEventListener('change',()=>{sync()});
+  r.addEventListener('input',()=>{S[k]=isC?fromR(+r.value):+r.value;n.value=S[k];render()});
+  sync();
+}
+bind('c','cN','cR',MIN,MAX,true);
+bind('r','rN','rR',0,30);
+bind('w','wN','wR',0,50);
+bind('y','yN','yR',1,50);
+bind('s','sN','sR',0,20);
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+render();
+}
+</script>
+</body>
+</html>
