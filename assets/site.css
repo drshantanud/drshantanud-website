@@ -522,7 +522,7 @@ html.nav-open,html.nav-open body{overflow:hidden}
 
 /* 11 quick-menu tiles */
 .tiles ul{grid-template-columns:repeat(4,1fr)!important}
-@media (min-width:40rem){.tiles ul{grid-template-columns:repeat(11,1fr)!important}}
+@media (min-width:40rem){.tiles ul{grid-template-columns:repeat(12,1fr)!important}}
 
 /* Diet planner: INDB nutrition per meal and per day */
 .dp-n{display:block;margin-top:.35rem;font-size:.78rem;color:var(--muted);line-height:1.3}
