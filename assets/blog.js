@@ -1,6 +1,6 @@
 (function(){
 // Comments are stored in Dr. Deshpande's Google Sheet via an Apps Script web app and shown only after he approves them.
-var ENDPOINT='';
+var ENDPOINT='https://script.google.com/macros/s/AKfycbzuFPyqHsQHMq8GARhRvJKDwxVcAMS8oqUfENZD8v1jaPydqVxu72WU_FT8aJA8zgFw/exec';
 var sec=document.getElementById('comments');if(!sec)return;
 var post=sec.getAttribute('data-post'),list=document.getElementById('cm-list'),form=document.getElementById('cm-form'),msg=document.getElementById('cm-msg');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
