@@ -39,3 +39,4 @@
 .cm-hint{font:400 .85rem/1.5 var(--sans);color:var(--muted);margin:0}
 .cm-msg{font:600 .95rem var(--sans);margin:0;color:var(--teal2)}.cm-msg.err{color:#b3261e}
 .cm-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bl-soon{font:500 1.05rem var(--sans);color:var(--muted);padding:2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
